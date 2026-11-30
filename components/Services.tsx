@@ -1,140 +1,94 @@
-import Link from "next/link";
-import { Trophy, Crosshair, Utensils, PartyPopper, Bike, Flag, ArrowRight } from "lucide-react";
+import Image from 'next/image'
+import { experiences } from '../lib/experiences'
+import KartTrackMap from './KartTrackMap'
+
+const cardAccents = [
+  'from-orange-500/30',
+  'from-red-500/25',
+  'from-amber-500/20',
+  'from-orange-400/20',
+  'from-rose-500/20',
+]
 
 export default function Services() {
-  const servicios = [
-    {
-      id: "karts",
-      titulo: "Kartódromo",
-      subtitulo: "Karts Honda 270cc",
-      descripcion: "Go-karts de alta velocidad para niños, jóvenes y adultos. Circuito técnico con curvas peraltadas y telemetría digital.",
-      icono: Trophy,
-      badge: "Más Popular",
-      color: "from-red-600/20 via-red-950/40 to-transparent",
-      borde: "hover:border-red-500",
-      cta: "Comprar Turno",
-      link: "/comprar?tipo=karts",
-    },
-    {
-      id: "motos",
-      titulo: "Motódromo",
-      subtitulo: "Pista Asfaltada",
-      descripcion: "Acceso exclusivo para motociclistas y práctica de carreras deportivas en un circuito seguro con escapatorias de grava.",
-      icono: Bike,
-      badge: "Velocidad Pura",
-      color: "from-amber-600/20 via-amber-950/40 to-transparent",
-      borde: "hover:border-amber-500",
-      cta: "Ver Tarifas",
-      link: "/comprar?tipo=motos",
-    },
-    {
-      id: "gotcha",
-      titulo: "Campo Gotcha",
-      subtitulo: "Escenario Táctico",
-      descripcion: "Zona de combate paintball con trincheras, búnkers y obstáculos urbanos. Equipo completo de protección y marcadoras de precisión.",
-      icono: Crosshair,
-      badge: "Grupos y Retos",
-      color: "from-emerald-600/20 via-emerald-950/40 to-transparent",
-      borde: "hover:border-emerald-500",
-      cta: "Reservar Gotcha",
-      link: "/reservar",
-    },
-    {
-      id: "restaurante",
-      titulo: "Restaurante & Grill",
-      subtitulo: "Zona de Pits",
-      descripcion: "Menú parrillero mexicano, quesadillas, sopes, cortes y bebidas heladas con terraza panorámica hacia la pista de carreras.",
-      icono: Utensils,
-      badge: "Familiar",
-      color: "from-orange-600/20 via-orange-950/40 to-transparent",
-      borde: "hover:border-orange-500",
-      cta: "Ver Menú",
-      link: "/#restaurante",
-    },
-    {
-      id: "eventos",
-      titulo: "Eventos & Cumpleaños",
-      subtitulo: "Paquetes Corporativos",
-      descripcion: "Organiza torneos privados, cumpleaños o dinámicas de integración empresarial con podio de premiación, medallas y comida incluida.",
-      icono: PartyPopper,
-      badge: "Personalizable",
-      color: "from-purple-600/20 via-purple-950/40 to-transparent",
-      borde: "hover:border-purple-500",
-      cta: "Cotizar Evento",
-      link: "https://wa.me/527141087330?text=Hola!%20Me%20interesa%20cotizar%20un%20evento%20privado",
-    },
-  ];
-
   return (
-    <section id="servicios" className="py-24 bg-zinc-950 text-white relative overflow-hidden">
-      {/* Luz ambiental decorativa */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[350px] bg-red-600/10 rounded-full blur-[130px] pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Encabezado */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-red-950/60 border border-red-800 text-red-400 text-xs font-bold tracking-wider uppercase mb-4">
-            <Flag className="w-3.5 h-3.5" /> Adrenalina Total
+    <section id="experiencias" className="bg-[#f0eee8] py-20 text-neutral-950 sm:py-28">
+      <div className="mx-auto max-w-[1440px] px-5 sm:px-8 lg:px-14">
+        <div id="servicios" className="mb-12 flex flex-col gap-6 sm:mb-16 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-3xl">
+            <p className="mb-4 text-xs font-black uppercase tracking-[0.2em] text-orange-700">
+              Una pista para cada plan
+            </p>
+            <h2 className="text-4xl font-black uppercase leading-[0.95] tracking-[-0.04em] sm:text-6xl">
+              Cinco formas de
+              <span className="block text-orange-600">vivir la adrenalina.</span>
+            </h2>
           </div>
-          <h2 className="text-4xl sm:text-5xl font-black tracking-tight mb-4">
-            NUESTRAS <span className="text-red-500">ATRACCIONES</span>
-          </h2>
-          <p className="text-zinc-400 text-base sm:text-lg">
-            El complejo de motor y entretenimiento más emocionante de La Marquesa. Diseñado para pilotos principiantes y avanzados.
+          <p className="max-w-sm text-sm leading-6 text-neutral-600 sm:text-base">
+            Velocidad, estrategia y momentos para compartir. ¿Con cuál empieza
+            tu día en Sabaneta?
           </p>
         </div>
 
-        {/* Grid de servicios */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-          {servicios.map((servicio) => {
-            const Icon = servicio.icono;
+        <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-6">
+          {experiences.map((experience, index) => {
+            const Icon = experience.icon
+            const isGoKarts = experience.id === 'go-karts'
 
             return (
-              <div
-                key={servicio.id}
-                className={`group relative overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900/60 p-7 transition-all duration-300 ${servicio.borde} hover:-translate-y-1.5 hover:shadow-2xl hover:shadow-red-600/10 flex flex-col justify-between`}
+              <article
+                key={experience.id}
+                id={experience.id}
+                className={`overflow-hidden rounded-sm border border-neutral-300/80 bg-white ${
+                  index < 2 ? 'xl:col-span-3' : 'xl:col-span-2'
+                }`}
               >
-                {/* Gradiente sutil */}
-                <div
-                  className={`absolute inset-0 bg-gradient-to-b ${servicio.color} opacity-0 group-hover:opacity-100 transition-opacity duration-500`}
-                />
+                <div className="relative flex h-48 items-end overflow-hidden bg-neutral-900 p-5 sm:h-56">
+                  {isGoKarts ? (
+                    <KartTrackMap />
+                  ) : experience.image ? (
+                    <Image
+                      src={experience.image.src}
+                      alt={experience.image.alt}
+                      fill
+                      sizes="(max-width: 768px) 100vw, (max-width: 1280px) 50vw, 33vw"
+                      className="object-cover"
+                    />
+                  ) : (
+                    <div className={`absolute inset-0 bg-gradient-to-br ${cardAccents[index]} via-neutral-900 to-neutral-950`} />
+                  )}
+                  <div className={`absolute inset-0 ${isGoKarts ? 'bg-gradient-to-t from-black/55 via-transparent to-black/25' : 'bg-gradient-to-t from-black/80 via-black/10 to-black/20'}`} />
+                  <span className="relative z-10 inline-flex items-center gap-2 rounded-sm border border-white/25 bg-black/35 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.15em] text-white backdrop-blur-sm">
+                    <Icon size={14} aria-hidden="true" />
+                    {experience.tagline}
+                  </span>
+                  <span className="absolute right-5 top-5 z-10 font-mono text-xs text-white/75">
+                    0{index + 1} / 05
+                  </span>
+                  <Icon
+                    size={index < 2 ? 40 : 36}
+                    strokeWidth={1.4}
+                    aria-hidden="true"
+                    className="absolute bottom-5 right-5 z-10 text-white/80"
+                  />
+                </div>
 
-                <div className="relative z-10">
-                  <div className="flex items-center justify-between mb-5">
-                    <div className="w-14 h-14 rounded-xl bg-zinc-800/80 border border-zinc-700/80 flex items-center justify-center text-red-500 group-hover:bg-red-600 group-hover:text-white transition-all duration-300">
-                      <Icon className="w-7 h-7" />
-                    </div>
-                    <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-zinc-800 border border-zinc-700 text-zinc-300">
-                      {servicio.badge}
-                    </span>
-                  </div>
-
-                  <h3 className="text-2xl font-black text-white mb-1 group-hover:text-red-400 transition-colors">
-                    {servicio.titulo}
+                <div className="p-5 sm:p-6">
+                  <h3 className="text-2xl font-black uppercase tracking-tight text-neutral-950 sm:text-3xl">
+                    {experience.name}
                   </h3>
-                  <div className="text-xs font-bold uppercase tracking-wider text-red-500/90 mb-3">
-                    {servicio.subtitulo}
-                  </div>
-
-                  <p className="text-zinc-400 text-sm leading-relaxed mb-6">
-                    {servicio.descripcion}
+                  <p className="mt-3 min-h-12 max-w-lg text-sm leading-6 text-neutral-600">
+                    {experience.description}
                   </p>
                 </div>
-
-                <div className="relative z-10 pt-4 border-t border-zinc-800/80 flex items-center justify-between">
-                  <Link
-                    href={servicio.link}
-                    className="inline-flex items-center gap-2 text-sm font-bold text-white group-hover:text-red-400 transition-colors"
-                  >
-                    <span>{servicio.cta}</span>
-                    <ArrowRight className="w-4 h-4 transform group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </div>
-              </div>
-            );
+              </article>
+            )
           })}
         </div>
+        <p className="mt-6 text-xs leading-5 text-neutral-500">
+          Precios provisionales de demostración. Escríbenos por WhatsApp para consultar tarifas.
+        </p>
       </div>
     </section>
-  );
+  )
 }

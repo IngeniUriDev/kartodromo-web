@@ -1,121 +1,137 @@
-import Link from 'next/link';
-import Services from '../components/Services';
-import PackagesSection from '../components/PackagesSection';
-import Location from '../components/Location';
-import RestaurantMenu from '../components/RestaurantMenu';
-import Gallery from '../components/Gallery';
-import FaqSection from '../components/FaqSection';
-import Footer from '../components/Footer';
-import FloatingWhatsApp from '../components/FloatingWhatsApp';
-import { ShoppingBag, Calendar, Gauge, ShieldCheck, Trophy, ChevronRight, Zap } from 'lucide-react';
+import Link from 'next/link'
+import { ArrowDown, ArrowRight, Flag, MoveUpRight } from 'lucide-react'
+import Footer from '../components/Footer'
+import FloatingWhatsApp from '../components/FloatingWhatsApp'
+import Services from '../components/Services'
+import { WHATSAPP_URL } from '../lib/contact'
 
 export default function Home() {
   return (
     <>
-      {/* SECCIÓN HERO - MOTORSPORT DARK MODE */}
-      <main id="inicio" className="relative min-h-[92vh] bg-black text-white flex flex-col items-center justify-center px-4 pt-28 pb-20 overflow-hidden">
+      <main>
+      <section
+        id="inicio"
+        className="relative flex min-h-[min(900px,100svh)] items-end overflow-hidden bg-neutral-950 pb-16 pt-32 sm:pb-20"
+      >
+        <div className="hero-video absolute inset-0" aria-hidden="true" />
+        <div className="hero-overlay absolute inset-0" aria-hidden="true" />
+        <div className="hero-grid absolute inset-0 opacity-30" aria-hidden="true" />
+        <div className="absolute -right-36 top-1/4 h-96 w-96 rounded-full bg-orange-600/20 blur-[120px]" aria-hidden="true" />
 
-        {/* Fondo con patrones y degradados dinámicos */}
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-red-950/40 via-zinc-950/90 to-black pointer-events-none" />
+        <div className="relative z-10 mx-auto grid w-full max-w-[1440px] gap-12 px-5 sm:px-8 lg:grid-cols-[minmax(0,1fr)_300px] lg:items-end lg:px-14">
+          <div className="max-w-4xl">
+            <div className="mb-7 flex items-center gap-3 text-xs font-bold uppercase tracking-[0.2em] text-neutral-300 sm:text-sm">
+              <span className="flex h-8 w-8 items-center justify-center rounded-full border border-orange-500/60 bg-black/30 text-orange-400">
+                <Flag size={15} aria-hidden="true" />
+              </span>
+              Tu próxima gran carrera
+              <span className="h-px w-9 bg-orange-500" aria-hidden="true" />
+              La emoción empieza aquí
+            </div>
 
-        {/* Líneas de carreras decorativas */}
-        <div className="absolute inset-0 opacity-[0.03] bg-[linear-gradient(to_right,#ffffff_1px,transparent_1px),linear-gradient(to_bottom,#ffffff_1px,transparent_1px)] bg-[size:4rem_4rem] pointer-events-none" />
+            <h1 className="max-w-4xl text-5xl font-black uppercase leading-[0.92] tracking-[-0.055em] text-white sm:text-7xl md:text-8xl xl:text-[104px]">
+            Kartódromo Sabaneta
+            </h1>
 
-        {/* Resplandor central rojo racing */}
-        <div className="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[300px] bg-red-600/15 rounded-full blur-[140px] pointer-events-none" />
-
-        <div className="relative z-10 max-w-5xl mx-auto flex flex-col items-center text-center">
-
-          {/* Badge Estado de Pista */}
-          <div className="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-zinc-900/90 border border-zinc-800 text-xs font-bold uppercase tracking-wider text-zinc-300 mb-6 shadow-xl backdrop-blur-md">
-            <span className="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping" />
-            <span className="w-2 h-2 rounded-full bg-emerald-500 -ml-4" />
-            <span className="text-white">Pista Abierta</span>
-            <span className="text-zinc-600">•</span>
-            <span className="text-zinc-400">La Marquesa, Edo. Méx.</span>
+            <div className="mt-8 flex max-w-2xl flex-col gap-7 sm:flex-row sm:items-end sm:justify-between">
+              <p className="max-w-md text-base leading-7 text-neutral-300 sm:text-lg">
+                Velocidad, aventura y buenos momentos en un solo destino.
+                Encuentra tu próxima experiencia y ven a vivirla a tu ritmo.
+              </p>
+              <Link
+                href="#experiencias"
+                className="group inline-flex shrink-0 items-center justify-center gap-3 rounded-sm bg-orange-500 px-6 py-4 text-sm font-black uppercase tracking-wide text-black transition-colors hover:bg-orange-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange-400"
+              >
+                Explorar experiencias
+                <MoveUpRight size={17} aria-hidden="true" className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+              </Link>
+            </div>
           </div>
 
-          {/* Título Principal de Impacto */}
-          <h1 className="text-4xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-[0.95] mb-6">
-            <span className="block text-white">SIENTE LA</span>
-            <span className="block bg-gradient-to-r from-red-500 via-red-600 to-amber-500 bg-clip-text text-transparent">
-              VELOCIDAD PURA
+          <aside className="hidden border-l border-white/25 pl-7 lg:block">
+            <span className="mb-3 block text-xs font-bold uppercase tracking-[0.18em] text-orange-400">
+              Un día, mil maneras
             </span>
-          </h1>
-
-          {/* Subtítulo descriptivo */}
-          <p className="text-zinc-300 text-base sm:text-xl max-w-2xl mb-10 leading-relaxed font-light">
-            El circuito de Go-Karts, Motódromo y Gotcha más emocionante de la región.
-            Pista reglamentaria con telemetría en vivo, karts de alto rendimiento y restaurante de asados en pits.
-          </p>
-
-          {/* Botones de Acción (CTAs principales) */}
-          <div className="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto mb-14">
+            <p className="text-3xl font-black uppercase leading-tight text-white">
+              Elige tu
+              <br />
+              propia pista.
+            </p>
             <Link
-              href="/comprar"
-              className="w-full sm:w-auto bg-gradient-to-r from-red-600 via-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white font-black text-base px-8 py-4 rounded-2xl shadow-xl shadow-red-600/30 hover:shadow-red-600/50 hover:scale-[1.02] transition-all flex items-center justify-center gap-3 border border-red-500/30"
+              href="#servicios"
+              className="mt-6 inline-flex items-center gap-2 text-sm font-bold text-neutral-300 transition-colors hover:text-white"
             >
-              <ShoppingBag className="w-5 h-5" />
-              <span>Comprar Pases Online</span>
-              <ChevronRight className="w-4 h-4 ml-1" />
+              Conoce el lugar
+              <ArrowRight size={15} aria-hidden="true" />
             </Link>
-
-            <Link
-              href="/reservar"
-              className="w-full sm:w-auto bg-zinc-900/90 hover:bg-zinc-800 text-white font-bold text-base px-8 py-4 rounded-2xl border border-zinc-700/80 hover:border-zinc-500 transition-all flex items-center justify-center gap-3 shadow-lg"
-            >
-              <Calendar className="w-5 h-5 text-red-500" />
-              <span>Reservar Horario</span>
-            </Link>
-          </div>
-
-          {/* Métricas y Stats de Pista */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-8 w-full max-w-4xl pt-8 border-t border-zinc-800/80">
-            <div className="flex flex-col items-center p-3 rounded-2xl bg-zinc-950/60 border border-zinc-900">
-              <div className="flex items-center gap-2 text-red-500 mb-1">
-                <Gauge className="w-5 h-5" />
-                <span className="text-2xl sm:text-3xl font-black text-white">1230m</span>
-              </div>
-              <span className="text-xs text-zinc-400 font-medium">Longitud de Pista</span>
-            </div>
-
-            <div className="flex flex-col items-center p-3 rounded-2xl bg-zinc-950/60 border border-zinc-900">
-              <div className="flex items-center gap-2 text-amber-500 mb-1">
-                <Zap className="w-5 h-5" />
-                <span className="text-2xl sm:text-3xl font-black text-white">270cc</span>
-              </div>
-              <span className="text-xs text-zinc-400 font-medium">Karts Honda 4T</span>
-            </div>
-
-            <div className="flex flex-col items-center p-3 rounded-2xl bg-zinc-950/60 border border-zinc-900">
-              <div className="flex items-center gap-2 text-emerald-500 mb-1">
-                <Trophy className="w-5 h-5" />
-                <span className="text-2xl sm:text-3xl font-black text-white">Compite</span>
-              </div>
-              <span className="text-xs text-zinc-400 font-medium">Personal de apoyo</span>
-            </div>
-
-            <div className="flex flex-col items-center p-3 rounded-2xl bg-zinc-950/60 border border-zinc-900">
-              <div className="flex items-center gap-2 text-purple-500 mb-1">
-                <ShieldCheck className="w-5 h-5" />
-                <span className="text-2xl sm:text-3xl font-black text-white">100%</span>
-              </div>
-              <span className="text-xs text-zinc-400 font-medium">Seguridad y Cascos</span>
-            </div>
-          </div>
-
+          </aside>
         </div>
 
-      </main>
+        <Link
+          href="#experiencias"
+          className="absolute bottom-7 right-6 z-10 hidden items-center gap-3 text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-300 md:flex"
+        >
+          Baja a la pista
+          <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/35">
+            <ArrowDown size={15} aria-hidden="true" />
+          </span>
+        </Link>
+      </section>
 
-      {/* SECCIONES DEL SITIO */}
+      <section className="border-y border-white/10 bg-[#11110f]">
+        <div className="mx-auto grid max-w-[1440px] grid-cols-1 divide-y divide-white/10 px-5 sm:grid-cols-3 sm:divide-x sm:divide-y-0 sm:px-8 lg:px-14">
+          {[
+            { title: 'Acelera', detail: 'Encuentra tu ritmo en la pista' },
+            { title: 'Desafía', detail: 'Pon a prueba tu estrategia' },
+            { title: 'Comparte', detail: 'Disfruta el plan con los tuyos' },
+          ].map(({ title, detail }) => (
+            <div key={title} className="py-5 sm:px-6 sm:py-7 first:sm:pl-0 last:sm:pr-0">
+              <h2 className="text-sm font-black uppercase tracking-wider text-white">{title}</h2>
+              <p className="mt-1 text-xs text-neutral-400">{detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
       <Services />
-      <PackagesSection />
-      <Gallery />
-      <FaqSection />
-      <Location />
-      <Footer />
+
+      <section id="visita" className="relative overflow-hidden bg-[#171715] py-20 sm:py-28">
+        <div className="absolute -left-32 top-0 h-80 w-80 rounded-full bg-orange-600/10 blur-[120px]" aria-hidden="true" />
+        <div className="relative mx-auto flex max-w-[1440px] flex-col gap-8 px-5 sm:px-8 lg:flex-row lg:items-end lg:justify-between lg:px-14">
+          <div className="max-w-3xl">
+            <p className="mb-4 text-xs font-bold uppercase tracking-[0.2em] text-orange-400">
+              Tu siguiente plan
+            </p>
+            <h2 className="text-4xl font-black uppercase leading-[0.95] tracking-tight text-white sm:text-6xl">
+              De la primera vuelta
+              <span className="block text-orange-500">a la última sonrisa.</span>
+            </h2>
+            <p className="mt-6 max-w-xl text-base leading-7 text-neutral-300">
+              Ven por la velocidad, quédate por todo lo que puedes vivir.
+              Explora las experiencias y arma un día a tu manera.
+            </p>
+          </div>
+          <a
+            href={WHATSAPP_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="group inline-flex w-fit items-center gap-3 border-b border-orange-500 pb-3 text-sm font-black uppercase tracking-wide text-white transition-colors hover:text-orange-400"
+          >
+            Escríbenos por WhatsApp
+            <ArrowRight size={17} aria-hidden="true" className="transition-transform group-hover:translate-x-1" />
+          </a>
+        </div>
+        <div className="pointer-events-none absolute bottom-0 right-0 hidden select-none font-black uppercase leading-none text-white/[0.025] lg:block lg:text-[220px]" aria-hidden="true">
+          SABANETA
+        </div>
+      </section>
+
+      <section className="bg-orange-500 px-5 py-5 text-center text-xs font-bold uppercase tracking-wide text-black sm:px-8">
+        Consulta tarifas por WhatsApp.
+      </section>
+      </main>
       <FloatingWhatsApp />
+      <Footer />
     </>
-  );
+  )
 }

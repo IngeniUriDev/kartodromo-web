@@ -1,144 +1,106 @@
-'use client';
+'use client'
 
-import Link from 'next/link';
-import { useState } from 'react';
-import { ShoppingBag, Calendar, Menu, X } from 'lucide-react';
+import Link from 'next/link'
+import { useEffect, useRef, useState } from 'react'
+import { ArrowUpRight, Menu, MessageCircle, X } from 'lucide-react'
+import BrandLogo from './BrandLogo'
+import { WHATSAPP_URL } from '../lib/contact'
+
+const navigation = [
+  { href: '/#inicio', label: 'Inicio' },
+  { href: '/#experiencias', label: 'Experiencias' },
+  { href: '/#servicios', label: 'Precios demo' },
+  { href: '/#visita', label: 'El plan' },
+]
 
 export default function Header() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false)
+  const [headerVisible, setHeaderVisible] = useState(true)
+  const previousScrollY = useRef(0)
+
+  useEffect(() => {
+    previousScrollY.current = window.scrollY
+
+    const handleScroll = () => {
+      const currentScrollY = window.scrollY
+      const scrollDifference = currentScrollY - previousScrollY.current
+
+      if (Math.abs(scrollDifference) < 6) return
+
+      setHeaderVisible(
+        menuOpen || currentScrollY <= 120 || scrollDifference < 0,
+      )
+      previousScrollY.current = currentScrollY
+    }
+
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [menuOpen])
 
   return (
-    <>
-      <header className="fixed top-0 left-0 right-0 z-50 bg-black/85 backdrop-blur-md border-b border-zinc-800/80 transition-all">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
-            {/* LOGO */}
-            <div className="flex items-center gap-3">
-              <Link href="/" className="flex items-center gap-2 group">
-                <span className="flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-red-600 to-red-800 text-white font-black text-xl shadow-lg shadow-red-600/30 group-hover:scale-105 transition-transform">
-                  KS
-                </span>
-                <div className="flex flex-col">
-                  <span className="text-xl font-black tracking-tight text-white leading-none">
-                    KARTÓDROMO <span className="text-red-500">SABANETA</span>
-                  </span>
-                  <span className="text-[10px] font-semibold tracking-widest text-zinc-400 uppercase">
-                    Racing & Entertainment
-                  </span>
-                </div>
-              </Link>
-            </div>
+    <header
+      className={`fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#0b0b0a]/90 text-white backdrop-blur-xl transition-transform duration-300 ease-in-out motion-reduce:transition-none ${
+        headerVisible || menuOpen ? 'translate-y-0' : '-translate-y-full'
+      }`}
+    >
+      <div className="mx-auto flex h-[76px] max-w-[1440px] items-center justify-between px-5 sm:px-8 lg:px-14">
+        <BrandLogo onClick={() => setMenuOpen(false)} />
 
-            {/* MENÚ DE ESCRITORIO */}
-            <nav className="hidden lg:flex items-center space-x-7">
-              <Link href="/#inicio" className="text-zinc-300 hover:text-white transition-colors font-medium text-sm">
-                Inicio
-              </Link>
-              <Link href="/#servicios" className="text-zinc-300 hover:text-white transition-colors font-medium text-sm">
-                Atracciones
-              </Link>
-              <Link href="/#paquetes" className="text-zinc-300 hover:text-white transition-colors font-medium text-sm">
-                Pases y Precios
-              </Link>
-              <Link href="/#galeria" className="text-zinc-300 hover:text-white transition-colors font-medium text-sm">
-                Galería
-              </Link>
-              <Link href="/#ubicacion" className="text-zinc-300 hover:text-white transition-colors font-medium text-sm">
-                Ubicación
-              </Link>
-            </nav>
-
-            {/* CTAs DERECHA */}
-            <div className="hidden md:flex items-center gap-3">
-              <Link
-                href="/comprar"
-                className="bg-gradient-to-r from-red-600 to-red-700 hover:from-red-500 hover:to-red-600 text-white px-4 py-2.5 rounded-xl font-bold text-sm transition-all shadow-lg shadow-red-600/25 flex items-center gap-2 hover:scale-[1.02]"
-              >
-                <ShoppingBag className="w-4 h-4" />
-                <span>Comprar Pases</span>
-              </Link>
-              <Link
-                href="/reservar"
-                className="bg-zinc-800/80 hover:bg-zinc-700 text-white border border-zinc-700/80 px-4 py-2.5 rounded-xl font-semibold text-sm transition-all flex items-center gap-2"
-              >
-                <Calendar className="w-4 h-4 text-red-500" />
-                <span>Reservar Fecha</span>
-              </Link>
-            </div>
-
-            {/* BOTÓN HAMBURGUESA - MÓVIL */}
-            <button
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="lg:hidden text-zinc-300 hover:text-white p-2 rounded-lg bg-zinc-900 border border-zinc-800"
-              aria-label="Abrir menú"
+        <nav className="hidden items-center gap-8 md:flex" aria-label="Navegación principal">
+          {navigation.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className="text-xs font-bold uppercase tracking-[0.12em] text-neutral-300 transition-colors hover:text-orange-400"
             >
-              {menuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
-        </div>
-      </header>
+              {item.label}
+            </Link>
+          ))}
+        </nav>
 
-      {/* MENÚ MÓVIL DESPLEGABLE */}
+        <a
+          href={WHATSAPP_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="hidden items-center gap-2 bg-orange-500 px-4 py-3 text-xs font-black uppercase tracking-wide text-black transition-colors hover:bg-orange-400 sm:inline-flex"
+        >
+          <MessageCircle size={15} aria-hidden="true" />
+          Contactar por WhatsApp
+          <ArrowUpRight size={15} aria-hidden="true" />
+        </a>
+
+        <button
+          type="button"
+          onClick={() => setMenuOpen((open) => !open)}
+          className="inline-flex h-10 w-10 items-center justify-center border border-white/20 text-white transition-colors hover:border-orange-400 hover:text-orange-400 md:hidden"
+          aria-label={menuOpen ? 'Cerrar menú' : 'Abrir menú'}
+          aria-expanded={menuOpen}
+          aria-controls="mobile-navigation"
+        >
+          {menuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+        </button>
+      </div>
+
       {menuOpen && (
-        <div className="lg:hidden fixed top-20 left-0 right-0 bg-black/95 backdrop-blur-xl border-b border-zinc-800 z-40 px-5 py-6 shadow-2xl animate-in slide-in-from-top-4 duration-200">
-          <nav className="flex flex-col space-y-4">
-            <Link
-              href="/#inicio"
-              className="text-zinc-300 hover:text-white py-2 font-medium"
-              onClick={() => setMenuOpen(false)}
-            >
-              Inicio
-            </Link>
-            <Link
-              href="/#servicios"
-              className="text-zinc-300 hover:text-white py-2 font-medium"
-              onClick={() => setMenuOpen(false)}
-            >
-              Atracciones
-            </Link>
-            <Link
-              href="/#paquetes"
-              className="text-zinc-300 hover:text-white py-2 font-medium"
-              onClick={() => setMenuOpen(false)}
-            >
-              Pases y Precios
-            </Link>
-            <Link
-              href="/#restaurante"
-              className="text-zinc-300 hover:text-white py-2 font-medium"
-              onClick={() => setMenuOpen(false)}
-            >
-              Restaurante
-            </Link>
-            <Link
-              href="/#ubicacion"
-              className="text-zinc-300 hover:text-white py-2 font-medium"
-              onClick={() => setMenuOpen(false)}
-            >
-              Ubicación
-            </Link>
-
-            <div className="pt-4 border-t border-zinc-800 flex flex-col gap-3">
+        <nav
+          id="mobile-navigation"
+          className="border-t border-white/10 bg-[#0b0b0a] px-5 py-5 sm:px-8 md:hidden"
+          aria-label="Navegación móvil"
+        >
+          <div className="mx-auto flex max-w-[1440px] flex-col">
+            {navigation.map((item) => (
               <Link
-                href="/comprar"
-                className="bg-red-600 hover:bg-red-700 text-white py-3 rounded-xl font-bold text-center flex items-center justify-center gap-2 shadow-lg shadow-red-600/30"
+                key={item.href}
+                href={item.href}
                 onClick={() => setMenuOpen(false)}
+                className="border-b border-white/10 py-4 text-sm font-bold uppercase tracking-wider text-neutral-200 transition-colors hover:text-orange-400"
               >
-                <ShoppingBag className="w-4 h-4" />
-                Comprar Pases Online
+                {item.label}
               </Link>
-              <Link
-                href="/reservar"
-                className="bg-zinc-800 hover:bg-zinc-700 text-white py-3 rounded-xl font-bold text-center flex items-center justify-center gap-2 border border-zinc-700"
-                onClick={() => setMenuOpen(false)}
-              >
-                <Calendar className="w-4 h-4 text-red-500" />
-                Reservar Horario
-              </Link>
-            </div>
-          </nav>
-        </div>
+            ))}
+          </div>
+        </nav>
       )}
-    </>
-  );
+    </header>
+  )
 }
