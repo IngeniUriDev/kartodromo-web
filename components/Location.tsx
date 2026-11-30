@@ -54,7 +54,7 @@ export default function Location() {
               </div>
               <div>
                 <h3 className="text-lg font-bold text-white mb-1">Atención y Reservaciones</h3>
-                <p className="text-zinc-300 text-sm font-semibold">+52 (714) 108-7330</p>
+                <p className="text-zinc-300 text-sm font-semibold">+52 722 526 0218</p>
                 <p className="text-xs text-zinc-500 mt-0.5">Atención telefónica y WhatsApp todos los días</p>
               </div>
             </div>

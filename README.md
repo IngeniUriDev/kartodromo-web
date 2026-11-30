@@ -1,48 +1,39 @@
-# 🏎️ Kartódromo Web - La Sabaneta
+# Kartódromo Sabaneta
 
-Plataforma web moderna, responsiva y de alto rendimiento para la gestión de reservas de un centro de entretenimiento (Kartódromo, Motódromo, Gotcha y Restaurante). 
+Landing page en español para presentar las experiencias del kartódromo con una identidad visual inspirada en las carreras y la adrenalina.
 
-El sistema incluye un formulario de reservas público con **validación de cupos en tiempo real** y un **Panel de Administración seguro** con control de acceso basado en roles (RBAC).
+## Experiencias
 
-![Next.js](https://img.shields.io/badge/Next.js-14-black?style=for-the-badge&logo=next.js)
-![TypeScript](https://img.shields.io/badge/TypeScript-007ACC?style=for-the-badge&logo=typescript&logoColor=white)
-![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)
-![Supabase](https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=white)
+- Go Karts
+- Motódromo
+- Gotcha
+- Restaurante
+- Zona para niños
 
----
+Los precios aparecen como **$0 MXN** únicamente para la demostración. Esta primera versión no incluye compras ni reservaciones en línea; el contacto con el público se realiza por WhatsApp.
 
-## ✨ Características Principales
+## Tecnología
 
-### 👤 Para el Cliente
-- 📱 **Diseño 100% Responsivo:** Optimizado para móviles, tablets y escritorio.
-- 📅 **Reservas Inteligentes:** Formulario que valida la capacidad máxima del servicio en tiempo real, evitando sobreventas.
-- 💬 **Contacto Directo:** Botón flotante de WhatsApp para atención inmediata.
-- 🎨 **UX/UI Premium:** Animaciones suaves (Framer Motion), notificaciones tipo Toast y esqueletos de carga (Skeletons).
+- Next.js 16 App Router
+- React 19 y TypeScript
+- Tailwind CSS 4
 
-### 🛠️ Para el Administrador
-- 🔐 **Autenticación Segura:** Login gestionado con Supabase Auth.
-- 👑 **Control de Roles (RBAC):** Diferenciación entre permisos de `admin` (gestión total) y `empleado` (solo lectura).
-- 📊 **Gestión de Reservas:** Visualización en tabla, filtrado por fecha y cambio de estado (Confirmar/Cancelar) con actualización optimista.
-- 🛡️ **Seguridad:** Políticas de Row Level Security (RLS) configuradas en la base de datos.
+El catálogo tipado de experiencias se mantiene en `lib/experiences.ts`, separado de la presentación para facilitar su futura sustitución por una API. La landing se renderiza como Server Components; la navegación móvil es interactiva.
 
----
+El logo original está en `KSLogo.png`; `public/ks-logo.png` es su versión preparada con fondo transparente y se muestra desde `components/BrandLogo.tsx`. Los efectos visuales del logo se ajustan en `app/globals.css`.
 
-## 🚀 Tech Stack
+La ruta `/admin` conserva el panel previo y está separada de esta landing. Para usarla, configura las variables de entorno de Supabase que consume `lib/supabaseClient.ts`.
 
-- **Framework:** [Next.js](https://nextjs.org/) (App Router, Turbopack)
-- **Lenguaje:** [TypeScript](https://www.typescriptlang.org/)
-- **Estilos:** [Tailwind CSS](https://tailwindcss.com/)
-- **Base de Datos y Auth:** [Supabase](https://supabase.com/) (PostgreSQL)
-- **Animaciones:** [Framer Motion](https://www.framer.com/motion/)
-- **Notificaciones:** [React Hot Toast](https://react-hot-toast.com/)
+## Desarrollo
 
----
-
-## 📦 Instalación y Configuración Local
-
-Sigue estos pasos para ejecutar el proyecto en tu máquina de desarrollo:
-
-### 1. Clonar el repositorio
 ```bash
-git clone https://github.com/IngeniUriDev/kartodromo-web.git
-cd kartodromo-web
+npm ci
+npm run dev
+```
+
+Validaciones disponibles:
+
+```bash
+npm run lint
+npm run build
+```
